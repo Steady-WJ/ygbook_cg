@@ -1,0 +1,17 @@
+<div id="footer">
+	<p>
+		本站所有小说由网友上传，如有侵犯版权，请来信告知，本站立即予以处理。
+	</p>
+	<p>
+		Copyright &copy; 2018 {$TDK.webname} All Rights Reserved.{$statcode}
+	</p>
+</div>
+<if condition="$comset.src neq 'src'">
+<script src="__PUBLIC__/js/jquery.lazyload.min.js?v{$version}"></script>
+<script>
+$(function() {
+	$('[rel-class=lazyload]').lazyload({effect: "fadeIn"});
+});
+</script>
+</if>
+{$advcode.global_footer.code}

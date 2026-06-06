@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="Cache-Control" content="no-siteapp" />
+	<meta http-equiv="Cache-Control" content="no-transform" />
+	<title>{$TDK.title}</title>
+	<meta name="keywords" content="{$TDK.keyword}" />
+	<meta name="description" content="{$TDK.description}" />
+	<link rel="canonical" href="{$TDK.canonicalurl}"/>
+	<meta name="applicable-device" content="pc">
+	<meta http-equiv="mobile-agent" content="format=html5; url={$TDK.canonicalurl_m}">
+	<link rel="stylesheet" href="__PUBLIC__/{$theme}/css/style.css?v{$version}" />
+	<script src="__PUBLIC__/js/jquery2.1.4.min.js?v{$version}"></script>
+	<script type="text/javascript" src="__PUBLIC__/{$theme}/js/header.js?v{$version}"></script>
+	<script type="text/javascript" src="__PUBLIC__/layer/layer.js"></script>
+	<script type="text/javascript" src="__PUBLIC__/{$theme}/js/bookcase.js?v{$version}"></script>
+	<script>var znsid = '{$comset.znsid}';</script>
+	<script type="application/ld+json">
+	{
+	  "@context": "https://schema.org",
+	  "@type": "WebPage",
+	  "name": "{$TDK.articletitle} - {$mychapterdb.title}",
+	  "isPartOf": {
+		"@type": "Book",
+		"name": "{$TDK.articletitle}",
+		"url": "{$TDK.articleurl}",
+		"author": {
+		  "@type": "Person",
+		  "name": "{$TDK.author}"
+		}
+	  },
+	  "url": "{$TDK.canonicalurl}"
+	}
+	</script>
+<style>
+	#source{display: none;}
+	html, #source{width: 100%; height: 100%;}
+	#ifexplorer{width: 976px; margin: 0 auto;}
+	.to_nextpage{text-align: center; }
+	.to_nextpage a{margin-left: -2em;font-weight: bold;color: #a94442;}
+
+	/* Theme & Dark Mode Classes */
+	body.theme-dark { background-color: #121212 !important; color: #a0a0a0 !important; }
+	body.theme-dark #wrapper, body.theme-dark .content_read, body.theme-dark .box_con { background-color: #1a1a1a !important; border-color: #333 !important; color: #a0a0a0 !important; }
+	body.theme-dark #content { color: #bbbbbb !important; }
+	body.theme-dark a, body.theme-dark .con_top a { color: #88b0eb !important; }
+	body.theme-dark .bookname h1 { color: #dddddd !important; border-bottom-color: #333 !important; }
+	body.theme-dark .bottem1, body.theme-dark .bottem2 { border-color: #333 !important; color: #666 !important; }
+
+	body.theme-green { background-color: #c7edcc !important; color: #1f3d24 !important; }
+	body.theme-green #wrapper, body.theme-green .content_read, body.theme-green .box_con { background-color: #dbf3e0 !important; border-color: #bcdcb2 !important; color: #1f3d24 !important; }
+	body.theme-green #content { color: #2c4f31 !important; }
+	body.theme-green a, body.theme-green .con_top a { color: #1a5c24 !important; }
+
+	body.theme-sepia { background-color: #f4ecd8 !important; color: #5c4326 !important; }
+	body.theme-sepia #wrapper, body.theme-sepia .content_read, body.theme-sepia .box_con { background-color: #faf4e8 !important; border-color: #e4d3b7 !important; color: #5c4326 !important; }
+	body.theme-sepia #content { color: #5c4326 !important; }
+	body.theme-sepia a, body.theme-sepia .con_top a { color: #b85b00 !important; }
+</style>
+</head>
+<body>
+<div id="read-control-panel" style="position: fixed; right: 20px; top: 150px; z-index: 9999; background: #fff; border: 1px solid #ddd; padding: 10px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); width: 60px; text-align: center; font-family: Microsoft YaHei, Arial, sans-serif;">
+	<div style="font-size: 11px; color: #999; margin-bottom: 6px; font-weight: bold;">阅读设置</div>
+	<div style="margin-bottom: 8px;">
+		<button onclick="changeFontSize(2)" style="display: block; width: 100%; margin-bottom: 4px; padding: 2px 0; font-size: 12px; cursor: pointer; border: 1px solid #ccc; background: #f5f5f5; border-radius: 3px;">A+</button>
+		<button onclick="changeFontSize(-2)" style="display: block; width: 100%; padding: 2px 0; font-size: 12px; cursor: pointer; border: 1px solid #ccc; background: #f5f5f5; border-radius: 3px;">A-</button>
+	</div>
+	<div style="border-top: 1px solid #eee; padding-top: 6px;">
+		<button onclick="setTheme('default')" style="display: block; width: 100%; height: 20px; margin-bottom: 4px; border: 1px solid #ccc; background: #fff; cursor: pointer; border-radius: 3px;" title="白天模式"></button>
+		<button onclick="setTheme('green')" style="display: block; width: 100%; height: 20px; margin-bottom: 4px; border: 1px solid #bcdcb2; background: #c7edcc; cursor: pointer; border-radius: 3px;" title="护眼模式"></button>
+		<button onclick="setTheme('sepia')" style="display: block; width: 100%; height: 20px; margin-bottom: 4px; border: 1px solid #e4d3b7; background: #f4ecd8; cursor: pointer; border-radius: 3px;" title="羊皮纸模式"></button>
+		<button onclick="setTheme('dark')" style="display: block; width: 100%; height: 20px; border: 1px solid #333; background: #1a1a1a; cursor: pointer; border-radius: 3px;" title="夜间模式"></button>
+	</div>
+</div>
+<script>
+function changeFontSize(step) {
+	var contentEl = document.getElementById('content');
+	if (contentEl) {
+		var currentSize = parseInt(window.getComputedStyle(contentEl).fontSize) || 24;
+		var newSize = currentSize + step;
+		if (newSize >= 16 && newSize <= 36) {
+			contentEl.style.fontSize = newSize + 'px';
+			localStorage.setItem('read_font_size', newSize);
+		}
+	}
+}
+function setTheme(theme) {
+	document.body.className = '';
+	if (theme !== 'default') {
+		document.body.classList.add('theme-' + theme);
+	}
+	localStorage.setItem('read_theme', theme);
+	var panel = document.getElementById('read-control-panel');
+	if (panel) {
+		if (theme === 'dark') {
+			panel.style.background = '#222';
+			panel.style.borderColor = '#444';
+			panel.style.color = '#ccc';
+		} else {
+			panel.style.background = '#fff';
+			panel.style.borderColor = '#ddd';
+			panel.style.color = '#333';
+		}
+	}
+}
+var savedTheme = localStorage.getItem('read_theme');
+if (savedTheme) {
+	setTheme(savedTheme);
+}
+</script>
+<div id="wrapper">
+	<include file="Public/header" />
+	<div class="content_read">
+		<div class="box_con">
+			<div class="con_top"><script>textselect();</script>
+				<a href="{$TDK.weburl}">{$TDK.webname}</a> &gt; <a href="{$TDK.cateurl}">{$TDK.catename}</a> &gt; <a href="{$TDK.articleurl}">{$TDK.articletitle}</a> &gt; <a href="{$TDK.canonicalurl}">{$mychapterdb.title}</a>
+			</div>
+			<div class="bookname">
+				<h1>{$TDK.articletitle} {$mychapterdb.title}<present name="mychapterdb.allsub">({$mychapterdb.nowsub}/{$mychapterdb.allsub})</present></h1>
+				<div class="bottem1">
+					<if condition="$mychapterdb.prev neq null"><a href="{:reurl('chapter', $mychapterdb['prev'], $maindomain)}" rel="next"><present name="mychapterdb.prev.sub">上一页<else />上一章</present></a><else /><a href="javascript:alert('已经是第一章了');">上一章</a></if> &larr; <a href="{$TDK.articleurl}" rel="index">章节列表</a> &rarr; <if condition="$mychapterdb.next neq null"><a href="{:reurl('chapter', $mychapterdb['next'], $maindomain)}" rel="next"><present name="mychapterdb.next.sub">下一页<else />下一章</present></a><else /><a href="javascript:alert('已经是最后一章了');">下一章</a></if> 转码阅读中，不进行内容存储和复制
+				</div>
+				<div class="lm">好书推荐：<foreach name="dataarea_list.pc_chapter_text" item="v"><a href="{$v.rewriteurl}">{$v.title}</a>　</foreach></div>
+			</div>
+			{$advcode.chapter_1.code}
+			<div id="ifexplorer">
+				<iframe src="about:blank" id="source" width="100%" frameborder="no" border="0" marginwidth="0" marginheight="0" scrolling="yes" allowtransparency="yes"></iframe>
+			</div>
+			<div id="content">
+				<if condition="$mychapterdb.cache neq null">
+				{$mychapterdb.cache.content}<present name="mychapterdb.next.sub">-->><p class="to_nextpage"><a href="{:reurl('chapter', $mychapterdb['next'], $maindomain)}" rel="next">本章未完，点击下一页继续阅读</a></p></present>
+				<else />
+				<p class="preload">正在加载中……</p>
+				</if>
+				<if condition="$mychapterdb.nextpage neq null">
+				<p style="text-align:center" class="loadnextpage"><button data-nextpage="{$mychapterdb.nextpage}" data-pagehash="{$mychapterdb.hash}">本章未完，加载下一页>></button></p>
+				</if>
+			</div>
+			{$advcode.chapter_2.code}
+			<script>bdshare();</script>
+			<div class="bottem2">
+				<if condition="$mychapterdb.prev neq null"><a href="{:reurl('chapter', $mychapterdb['prev'], $maindomain)}" rel="next"><present name="mychapterdb.prev.sub">上一页<else />上一章</present></a><else /><a href="javascript:alert('已经是第一章了');">上一章</a></if> &larr; <a href="{$TDK.articleurl}" rel="index">章节列表</a> &rarr; <if condition="$mychapterdb.next neq null"><a href="{:reurl('chapter', $mychapterdb['next'], $maindomain)}" rel="next"><present name="mychapterdb.next.sub">下一页<else />下一章</present></a><else /><a href="javascript:alert('已经是最后一章了');">下一章</a></if> 转码阅读中，不进行内容存储和复制
+			</div>
+			{$advcode.chapter_3.code}
+		</div>
+	</div>
+	<div class="footer">
+		<div class="footer_link">新书推荐：<foreach name="dataarea_list.pc_chapter_recommend" item="v"><a href="{$v.rewriteurl}">{$v.title}</a>　</foreach></div>
+		<div class="footer_cont">
+			<script>footer();</script>{$statcode}
+		</div>
+	</div>
+</div>
+<script>
+	var preview_page = <if condition="$mychapterdb.prev neq null">"{:reurl('chapter', $mychapterdb['prev'], $maindomain)}"<else />"{$TDK.articleurl}"</if>;
+	var next_page = <if condition="$mychapterdb.next neq null">"{:reurl('chapter', $mychapterdb['next'], $maindomain)}"<else />"{$TDK.articleurl}"</if>;
+	var index_page = "{$TDK.articleurl}";
+	var article_id = "{$TDK.oid}";
+	var chapter_id = "{$TDK.ocid}";
+	var nextcid = "{$mychapterdb.nextcid}";
+	var prevcid = "{$mychapterdb.prevcid}";
+	var articlename = "{$TDK.articletitle}";
+	var chaptername = "{$mychapterdb.title}";
+	var hash = "{$TDK.eKey}";
+	var localpre = "{:C('PCDOMAIN')}";
+	var preloadhtml = $('#content').html();
+	var sourceurl = "{$mychapterdb.sourceurl}";
+	lastread.set(article_id,chapter_id,articlename,chaptername,'{$TDK.author}','{$TDK.catename}','{$TDK.subid}');
+	var savedSize = localStorage.getItem('read_font_size');
+	if (savedSize) {
+		$('#content').css('font-size', savedSize + 'px');
+	}
+</script>
+<script src="__PUBLIC__/{$theme}/js/chapter.js?v{$version}"></script>
+{$advcode.global_footer.code}
+</body>
+</html>

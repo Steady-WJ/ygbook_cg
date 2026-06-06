@@ -1,0 +1,42 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<title>{$TDK.title}</title>
+<meta name="keywords" content="{$TDK.keyword}" />
+<meta name="description" content="{$TDK.description}" />
+<link rel="canonical" href="{$TDK.canonicalurl}"/>
+<meta http-equiv="mobile-agent" content="format=html5; url={$TDK.canonicalurl_m}">
+<meta http-equiv="mobile-agent" content="format=xhtml; url={$TDK.canonicalurl_m}">
+<meta http-equiv="Cache-Control" content="no-siteapp">
+<meta http-equiv="Cache-Control" content="no-transform">
+<link rel="stylesheet" href="__PUBLIC__/{$theme}/css/index.min.css?v{$version}">
+<script type="text/javascript" src="__PUBLIC__/js/jquery2.1.4.min.js?v{$version}"></script>
+<script type="text/javascript" src="__PUBLIC__/{$theme}/js/index.js?v{$version}"></script>
+</head>
+<body>
+<include file="Public/header" />
+{$advcode.list_1.code}
+<div class="place">当前位置：<a href="{$TDK.weburl}" title="{$TDK.webname}">{$TDK.webname}</a> > <h2>{$TDK.catename}</h2></div>
+<div class="fengtui">
+<foreach name="hotlist" item="v">
+	<dl>
+		<dt><a href="{$v.rewriteurl}"><img {$comset.src}="{$v.thumb}" alt="{$v.title}"></a></dt>
+		<dd><h3><a href="{$v.rewriteurl}">{$v.title}</a></h3><span>{$v.author}</span><p>{$v.description}...</p></dd>
+	</dl>
+</foreach>
+</div>
+{$advcode.list_2.code}
+<div class="fengtui_title">{$TDK.webname}{$TDK.catename}</div>
+<div class="fengtui fengtui_top cf">
+<foreach name="dataarea_list.pc_full_list" item="v">
+	<dl>
+		<dt><a href="{$v.rewriteurl}"><img {$comset.src}="{$v.thumb}" alt="{$v.title}"></a></dt>
+		<dd><h3><a href="{$v.rewriteurl}">{$v.title}</a></h3><span>{$v.author}</span><p>{$v.description}...</p></dd>
+	</dl>
+</foreach>
+</div>
+{$advcode.list_3.code}
+<include file="Public/footer" />
+</body>
+</html>

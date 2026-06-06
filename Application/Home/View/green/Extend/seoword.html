@@ -1,0 +1,108 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<title>{$TDK.title}</title>
+<meta name="keywords" content="{$TDK.keyword}" />
+<meta name="description" content="{$TDK.description}" />
+<link rel="canonical" href="{$TDK.weburl}"/>
+<meta http-equiv="Cache-Control" content="no-siteapp">
+<meta http-equiv="Cache-Control" content="no-transform">
+<meta http-equiv="mobile-agent" content="format=html5; url={$TDK.canonicalurl_m}">
+<meta http-equiv="mobile-agent" content="format=xhtml; url={$TDK.canonicalurl_m}">
+<link rel="stylesheet" href="__PUBLIC__/{$theme}/css/index.min.css?v{$version}">
+<script type="text/javascript" src="__PUBLIC__/js/jquery2.1.4.min.js?v{$version}"></script>
+<script type="text/javascript" src="__PUBLIC__/{$theme}/js/index.js?v{$version}"></script>
+<style type="text/css">
+	.wrapper .logo a{background: none;text-indent: 0;font-size: 40px;font-weight: bold;line-height: 80px;}.nav_l li:first-child {max-width: 90px;overflow: hidden;height: 46px;}
+</style>
+</head>
+<body>
+<include file="Public/header" />
+{$advcode.index_1.code}
+<div class="fengtui">
+<foreach name="dataarea_list.pc_index_fengtui" item="v">
+	<dl>
+		<dt><a href="{$v.rewriteurl}"><img {$comset.src}="{$v.thumb}" alt="{$v.title}"></a></dt>
+		<dd><h3><a href="{$v.rewriteurl}">{$v.title}</a></h3><span>{$v.author}</span><p>{$v.description}...</p></dd>
+	</dl>
+</foreach>
+</div>
+<div class="tuijian">
+	<ul class="l">
+		<li class="t"><h2>{:getcate('xuanhuan')}</h2></li>
+		<foreach name="dataarea_list.pc_index_xuanhuan" item="v">
+		<li><a href="{$v.rewriteurl}" title="{$v.title}">{$v.title}</a> / {$v.author}</li>
+		</foreach>
+	</ul>
+	<ul>
+		<li class="t"><h2>{:getcate('xiuzhen')}</h2></li>
+		<foreach name="dataarea_list.pc_index_xiuzhen" item="v">
+		<li><a href="{$v.rewriteurl}" title="{$v.title}">{$v.title}</a> / {$v.author}</li>
+		</foreach>
+	</ul>
+	<ul>
+		<li class="t"><h2>{:getcate('dushi')}</h2></li>
+		<foreach name="dataarea_list.pc_index_dushi" item="v">
+		<li><a href="{$v.rewriteurl}" title="{$v.title}">{$v.title}</a> / {$v.author}</li>
+		</foreach>
+	</ul>
+	<ul>
+		<li class="t"><h2>{:getcate('lishi')}</h2></li>
+		<foreach name="dataarea_list.pc_index_lishi" item="v">
+		<li><a href="{$v.rewriteurl}" title="{$v.title}">{$v.title}</a> / {$v.author}</li>
+		</foreach>
+	</ul>
+</div>
+{$advcode.index_2.code}
+<div class="tuijian">
+	<ul class="l">
+		<li class="t"><h2>{:getcate('wangyou')}</h2></li>
+		<foreach name="dataarea_list.pc_index_wangyou" item="v">
+		<li><a href="{$v.rewriteurl}" title="{$v.title}">{$v.title}</a> / {$v.author}</li>
+		</foreach>
+	</ul>
+	<ul>
+		<li class="t"><h2>{:getcate('kehuan')}</h2></li>
+		<foreach name="dataarea_list.pc_index_kehuan" item="v">
+		<li><a href="{$v.rewriteurl}" title="{$v.title}">{$v.title}</a> / {$v.author}</li>
+		</foreach>
+	</ul>
+	<ul>
+		<li class="t"><h2>{:getcate('nvpin')}</h2></li>
+		<foreach name="dataarea_list.pc_index_nvpin" item="v">
+		<li><a href="{$v.rewriteurl}" title="{$v.title}">{$v.title}</a> / {$v.author}</li>
+		</foreach>
+	</ul>
+	<ul>
+		<li class="t"><h2><a href="{$catelist.full}">完本小说</a></h2></li>
+		<foreach name="dataarea_list.pc_index_wanben" item="v">
+		<li><a href="{$v.rewriteurl}" title="{$v.title}">{$v.title}</a> / {$v.author}</li>
+		</foreach>
+	</ul>
+</div>
+{$advcode.index_3.code}
+<div class="main">
+	<div class="lastupdate">
+		<h2><a href="{$TDK.canonicalurl}">{$TDK.webname}</a>最新更新</h2>
+		<ul>
+			<foreach name="updatelist" item="v">
+			<li><span class="lx">{$v['catename']}</span><span class="sm"><a href="{$v['rewriteurl']}">{$v['title']}</a></span><span class="zj"><a href="{$v['lastchapterurl']}">{$v['lastchapter']}</a></span><span class="zz">{$v.author}</span><span class="sj">{$v['updatetime']}</span></li>
+			</foreach>
+		</ul>
+	</div>
+	<div class="postdate">
+		<h2><a href="{$TDK.canonicalurl}">{$TDK.webname}</a><a href="{$catelist.all}">新书入库</a></h2>
+		<ul>
+			<foreach name="newestlist" item="v">
+			<li><span class="lx">[<a href="{$v['cateurl']}" title="{$TDK.webname} {$v['catename']}">{$v['catename_short']}</a>]</span><span class="sm"><a href="{$v['rewriteurl']}">{$v['title']}</a></span><span class="zz">{$v.author}</span></li>
+			</foreach>
+		</ul>
+	</div>
+</div>
+<div class="link">
+	{$TDK.webname}友情链接：<foreach name="randseolist" item="v3"><a href="{$v3['rewriteurl']}" title="{$v3['sitename']}" target="_blank">{$v3['sitename']}</a>
+</div>
+<include file="Public/footer" />
+</body>
+</html>

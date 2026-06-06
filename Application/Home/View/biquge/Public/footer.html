@@ -1,0 +1,15 @@
+<div class="footer">
+	<div class="footer_link"></div>
+	<div class="footer_cont">
+		<script>footer();</script>{$statcode}
+	</div>
+</div>
+<if condition="$comset.src neq 'src'">
+<script src="__PUBLIC__/js/jquery.lazyload.min.js?v{$version}"></script>
+<script>
+$(function() {
+	$('[rel-class=lazyload]').lazyload({effect: "fadeIn"});
+});
+</script>
+</if>
+{$advcode.global_footer.code}

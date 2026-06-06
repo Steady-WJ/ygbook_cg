@@ -1,0 +1,33 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8">
+<title>小说搜索_{$TDK.webname}</title>
+<meta name="keywords" content="{$TDK.keyword}" />
+<meta name="description" content="{$TDK.description}" />
+<link rel="canonical" href="{$TDK.canonicalurl}"/>
+<meta http-equiv="Cache-Control" content="no-siteapp">
+<meta http-equiv="Cache-Control" content="no-transform">
+<link rel="stylesheet" href="__PUBLIC__/{$theme}/css/index.min.css?v{$version}">
+<script type="text/javascript" src="__PUBLIC__/js/jquery2.1.4.min.js?v{$version}"></script>
+<script type="text/javascript" src="__PUBLIC__/{$theme}/js/index.js?v{$version}"></script>
+</head>
+<body>
+<include file="Public/header" />
+<div class="searchbox cf">
+	<form action="{:U('/home/search')}" method="post">
+	<input type="hidden" name="action" value="search">
+	<input name="q" placeholder="请输入小说名或作者名，勿错字" type="text" class="searchinput" required><button class="searchbtn" type="submit">搜索</button>
+	</form>
+</div>
+<div class="fengtui">
+<foreach name="dataarea_list.pc_week_6" item="v">
+	<dl>
+		<dt><a href="{$v.rewriteurl}"><img {$comset.src}="{$v.thumb}" alt="{$v.title}"></a></dt>
+		<dd><h3><a href="{$v.rewriteurl}">{$v.title}</a></h3><span>{$v.author}</span><p>{$v.description}...</p></dd>
+	</dl>
+</foreach>
+</div>
+<include file="Public/footer" />
+</body>
+</html>
